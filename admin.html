@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة التحكم — Essagre & Amzil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brand:#ff6a00; --brand-dark:#e05f00; --brand-soft:#fff1e8;
+  --secondary:#146eb4; --secondary-soft:#eaf3fa;
+  --ink:#111827; --ink-soft:#6b7280; --line:#e5e7eb; --page:#f7f8fa; --card:#ffffff;
+  --success:#16a34a; --danger:#ef4444; --gold:#d4af37; --darkbg:#111827;
+  --radius:16px; --shadow:0 10px 30px -12px rgba(17,24,39,.15);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Cairo',system-ui,sans-serif;background:var(--page);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:14px;color:var(--ink)}
+.num{font-variant-numeric:tabular-nums}
+.hidden{display:none!important}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:800;border-radius:12px;padding:0 22px;height:44px;transition:.2s;font-size:15px}
+.btn-brand{background:var(--brand);color:#111827}
+.btn-brand:hover{background:var(--brand-dark)}
+.btn-outline{border:1.5px solid var(--line);background:var(--card)}
+.btn-outline:hover{border-color:var(--brand);color:var(--brand)}
+.btn-danger{background:var(--danger);color:#fff}
+.btn-sm{height:34px;font-size:13px;padding:0 14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(135deg,#111827,#1d4ed8)}
+.login-card{background:#fff;border-radius:20px;padding:34px 30px;width:min(400px,100%);box-shadow:0 30px 80px -20px rgba(0,0,0,.5)}
+.login-card .logo{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#d4af37,#111827);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 14px}
+.login-card h1{font-size:20px;font-weight:900;text-align:center}
+.login-card p{font-size:13px;color:var(--ink-soft);text-align:center;margin:6px 0 20px}
+.login-card label{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:5px}
+.login-card input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 14px;margin-bottom:14px;outline:none;transition:.2s}
+.login-card input:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,106,0,.15)}
+.login-card .btn{width:100%;height:48px}
+.err{font-size:12px;color:var(--danger);font-weight:800;text-align:center;min-height:18px;margin-bottom:6px}
+
+.topbar{background:var(--darkbg);color:#fff;position:sticky;top:0;z-index:50}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:60px;padding:0 20px;max-width:1100px;margin:0 auto}
+.topbar b{font-size:16px;font-weight:900;color:var(--gold)}
+.topbar span{font-size:12px;color:#94a3b8}
+.topbar .btn{height:36px;font-size:13px}
+
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{padding:10px 18px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:800;transition:.2s}
+.tab:hover{border-color:var(--brand)}
+.tab.active{background:var(--brand);color:#111827;border-color:var(--brand)}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px;flex-wrap:wrap}
+.panel-head h2{font-size:18px;font-weight:900}
+.count-pill{background:var(--brand-soft);color:var(--brand-dark);font-size:12px;font-weight:800;border-radius:99px;padding:3px 12px}
+.live-note{font-size:12px;color:var(--secondary);font-weight:800;display:inline-flex;align-items:center;gap:6px}
+.live-note .dot{width:8px;height:8px;border-radius:50%;background:var(--success);display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:right;font-size:12px;color:var(--ink-soft);padding:8px 10px;border-bottom:1px solid var(--line)}
+td{padding:8px 10px;border-bottom:1px dashed var(--line);vertical-align:middle}
+tr:hover td{background:var(--page)}
+.tbl-img{width:44px;height:44px;border-radius:10px;object-fit:contain;background:#fff;border:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;font-weight:800;border-radius:8px;padding:2px 8px}
+.tag.on{background:var(--secondary-soft);color:var(--secondary)}
+.tag.vip{background:var(--darkbg);color:var(--gold)}
+.tag.off{background:#f3f4f6;color:var(--ink-soft)}
+.cat-cell{background:var(--brand-soft);color:var(--brand-dark);border-radius:8px;padding:2px 8px;font-size:11px;font-weight:800}
+
+.row-actions{display:flex;gap:6px;justify-content:flex-end}
+.row-actions .btn{padding:0 10px;height:30px;font-size:12px}
+
+.modal{position:fixed;inset:0;z-index:90;display:none;align-items:center;justify-content:center;padding:16px}
+.modal.open{display:flex}
+.modal-back{position:absolute;inset:0;background:rgba(0,0,0,.6)}
+.modal-panel{position:relative;background:var(--card);border-radius:20px;width:min(720px,96vw);max-height:92vh;overflow-y:auto;padding:24px;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.modal-panel h3{font-size:18px;font-weight:900;margin-bottom:16px}
+.modal-close{position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:var(--page);font-size:18px}
+.modal-close:hover{background:var(--line)}
+
+.form-grid{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:640px){.form-grid{grid-template-columns:1fr 1fr}}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--ink-soft);margin-bottom:5px}
+.field input,.field select,.field textarea{width:100%;height:44px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card);outline:none;transition:.2s}
+.field textarea{height:80px;padding:10px 12px;resize:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(255,106,0,.15)}
+.checks{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.check{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--brand)}
+.form-actions{display:flex;gap:10px;margin-top:18px;justify-content:flex-end}
+
+.img-pick{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.img-pick .preview{width:72px;height:72px;border-radius:12px;border:1px solid var(--line);object-fit:contain;background:#fff}
+.img-pick .hint{font-size:11px;color:var(--ink-soft);margin-top:4px}
+
+.cities{display:flex;flex-direction:column;gap:8px}
+.city-row{display:flex;gap:8px;align-items:center}
+.city-row input{flex:1;height:40px;border:1px solid var(--line);border-radius:12px;padding:0 12px;outline:none}
+.city-row input:focus{border-color:var(--brand)}
+.city-row button{width:40px;height:40px;border-radius:12px;background:var(--danger);color:#fff;font-size:16px;flex-shrink:0}
+
+.empty{text-align:center;padding:30px 12px;border:1px dashed var(--line);border-radius:14px;font-size:13px;color:var(--ink-soft)}
+.od-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:16px}
+.od-info .cell{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.od-info .cell.full{grid-column:1/-1}
+.od-info .cell label{display:block;font-size:11px;color:var(--ink-soft);font-weight:700;margin-bottom:2px}
+.od-info .cell b{font-size:14px;word-break:break-word}
+.od-items{width:100%;border-collapse:collapse;margin:14px 0;background:var(--page);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.od-items th,.od-items td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);font-size:13px}
+.od-items th{background:var(--page);font-size:12px;color:var(--ink-soft)}
+.od-items tr:last-child td{border-bottom:none}
+.od-totals{display:flex;flex-direction:column;gap:6px;align-items:flex-end;font-size:14px;margin:10px 0 16px}
+.od-totals .grand{font-size:18px;font-weight:900;color:var(--brand)}
+</style>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+<div id="loginView" class="login-wrap">
+  <div class="login-card">
+    <div class="logo">🔐</div>
+    <h1>لوحة التحكم — Essagre & Amzil</h1>
+    <p>دخل معلوماتك باش توصل لصفحة الإدارة</p>
+    <div class="err" id="loginErr"></div>
+    <label>اسم المستخدم</label>
+    <input id="loginUser" type="text" dir="ltr" autocomplete="username">
+    <label>كلمة السر</label>
+    <input id="loginPass" type="password" autocomplete="off" placeholder="••••••">
+    <button class="btn btn-brand" onclick="doLogin()">دخول ←</button>
+  </div>
+</div>
+
+<div id="adminView" class="hidden">
+  <div class="topbar">
+    <div class="topbar-in">
+      <div><b>لوحة التحكم</b><br><span id="adminName"></span></div>
+      <button class="btn btn-outline" onclick="doLogout()">خروج</button>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="tabs">
+      <button class="tab active" data-tab="products" onclick="openTab('products')">📦 المنتجات</button>
+      <button class="tab" data-tab="orders" onclick="openTab('orders')">📋 الطلبات</button>
+      <button class="tab" data-tab="settings" onclick="openTab('settings')">⚙️ الإعدادات</button>
+    </div>
+
+    <div id="tab-products" class="panel">
+      <div class="panel-head">
+        <h2>المنتجات <span class="count-pill" id="prodCount">0</span></h2>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <span class="live-note"><span class="dot"></span> Firebase sync مباشر</span>
+          <button class="btn btn-brand" onclick="openProductForm()">+ إضافة منتج</button>
+        </div>
+      </div>
+      <div id="productsList"></div>
+    </div>
+
+    <div id="tab-orders" class="panel hidden">
+      <div class="panel-head">
+        <h2>الطلبات <span class="count-pill" id="orderCount">0</span></h2>
+        <span class="live-note"><span class="dot"></span> تحديث مباشر</span>
+      </div>
+      <div id="ordersList"></div>
+    </div>
+
+    <div id="tab-settings" class="panel hidden">
+      <h2 style="font-size:18px;font-weight:900;margin-bottom:16px">إعدادات المتجر</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label>رقم واتساب (بصيغة دولية بدون +)</label>
+          <input id="setWa" type="text" dir="ltr" placeholder="212619052111">
+        </div>
+        <div class="field">
+          <label>التوصيل مجاني فوق (درهم)</label>
+          <input id="setFree" type="number" min="0">
+        </div>
+        <div class="field">
+          <label>ثمن التوصيل الافتراضي (درهم)</label>
+          <input id="setDefaultFee" type="number" min="0">
+        </div>
+      </div>
+      <div style="margin-top:18px">
+        <div class="panel-head">
+          <h3 style="font-size:15px;font-weight:900">المدن و ثمن التوصيل</h3>
+          <button class="btn btn-outline btn-sm" onclick="addCityRow()">+ مدينة</button>
+        </div>
+        <div class="cities" id="citiesList"></div>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-brand" onclick="saveSettings()">حفظ الإعدادات ✓</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="productModal">
+  <div class="modal-back" onclick="closeModal()"></div>
+  <div class="modal-panel">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="prodModalTitle">إضافة منتج</h3>
+    <div class="form-grid">
+      <div class="field full"><label>اسم المنتج</label><input id="pfName" type="text"></div>
+      <div class="field"><label>الماركة</label><input id="pfBrand" type="text"></div>
+      <div class="field"><label>التصنيف</label><select id="pfCat"></select></div>
+      <div class="field"><label>الثمن (درهم)</label><input id="pfPrice" type="number" min="0"></div>
+      <div class="field"><label>الثمن القديم (اختياري)</label><input id="pfOld" type="number" min="0"></div>
+      <div class="field"><label>المخزون</label><input id="pfStock" type="number" min="0" value="10"></div>
+      <div class="field"><label>التقييم</label><input id="pfRating" type="number" step="0.1" min="0" max="5" value="4.5"></div>
+      <div class="field"><label>عدد التقييمات</label><input id="pfReviews" type="number" min="0" value="0"></div>
+      <div class="field full">
+        <label>صورة المنتج</label>
+        <div class="img-pick">
+          <img id="pfPreview" class="preview" alt="">
+          <div>
+            <button class="btn btn-outline btn-sm" onclick="triggerImg()">📷 رفع صورة</button>
+            <button class="btn btn-outline btn-sm" onclick="clearImg()">↺ صورة افتراضية</button>
+            <input type="file" id="pfImgFile" accept="image/*" hidden>
+            <div class="hint">الصورة كتنضغط أوتوماتيكياً و كتتحفظ فـ Firebase مباشرة</div>
+          </div>
+        </div>
+      </div>
+      <div class="field full"><label>الخيارات (سطر لكل خيار، مثال: المقاس: 40، 41، 42)</label><textarea id="pfVariants" rows="3" style="width:100%"></textarea></div>
+      <div class="field full"><label>المواصفات (سطر لكل واحدة، مثال: الشاشة: 6.9 بوصة)</label><textarea id="pfSpecs" rows="3" style="width:100%"></textarea></div>
+      <div class="field full">
+        <div class="checks">
+          <label class="check"><input id="pfFeatured" type="checkbox"> منتج مميز</label>
+          <label class="check"><input id="pfTrending" type="checkbox"> رائج</label>
+          <label class="check"><input id="pfNew" type="checkbox"> جديد</label>
+          <label class="check"><input id="pfVip" type="checkbox"> VIP (ذهبي/أسود)</label>
+        </div>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-outline" onclick="closeModal()">إلغاء</button>
+      <button class="btn btn-brand" onclick="saveProductForm()" id="pfSaveBtn">حفظ المنتج</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="orderModal">
+  <div class="modal-back" onclick="closeOrderModal()"></div>
+  <div class="modal-panel">
+    <button class="modal-close" onclick="closeOrderModal()">✕</button>
+    <h3 id="orderModalTitle">تفاصيل الطلب</h3>
+    <div id="orderDetail"></div>
+  </div>
+</div>
+
+<script>
+const firebaseConfig = {
+  apiKey: "AIzaSyDqtm1gdNH3Ik5JQIMzWlwATebfkd44m4g",
+  authDomain: "chopa-beauty.firebaseapp.com",
+  projectId: "chopa-beauty",
+  storageBucket: "chopa-beauty.firebasestorage.app",
+  messagingSenderId: "485863464627",
+  appId: "1:485863464627:web:3e8db5b79462289ae95ac6"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+const productsCol = db.collection("products");
+const ordersCol = db.collection("orders");
+const settingsDoc = db.doc("settings/store");
+
+const ADMIN_EMAIL = "essagreamzil@gmail.com";
+function clean(v) {
+  if (typeof v === "string") return v.replace(/</g, "‹").replace(/>/g, "›").replace(/"/g, "”").replace(/'/g, "’").replace(/\\/g, "");
+  if (Array.isArray(v)) return v.map(clean);
+  if (v && typeof v === "object") return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, clean(x)]));
+  return v;
+}
+const SETTINGS_KEY = "chopa_settings";
+const ADM_CATS = [
+  { slug: "smartphones", name: "الهواتف الذكية" },
+  { slug: "electronics", name: "الإلكترونيات" },
+  { slug: "computers", name: "الحواسيب" },
+  { slug: "smartwatches", name: "الساعات الذكية" },
+  { slug: "accessories", name: "الإكسسوارات" },
+  { slug: "fashion", name: "الموضة" }
+];
+
+let products = [];
+let orders = [];
+let settings = { wa: "212619052111", freeOver: 500, defaultFee: 25, cities: [
+  { city: "Aarbaïa", fee: 45 },
+  { city: "Adouz Beni Melal", fee: 45 },
+  { city: "Aérir", fee: 35 },
+  { city: "Afiourer", fee: 45 },
+  { city: "Agadir", fee: 19 },
+  { city: "Agafay Marrakech", fee: 40 },
+  { city: "Agdz", fee: 45 },
+  { city: "Agéidir Rg Kech", fee: 45 },
+  { city: "Agéim", fee: 45 },
+  { city: "Aghbala", fee: 45 },
+  { city: "Aghbalou Nserdan", fee: 45 },
+  { city: "Aglmous", fee: 45 },
+  { city: "Aglou", fee: 40 },
+  { city: "Agouray", fee: 45 },
+  { city: "Ahad Amsila", fee: 45 },
+  { city: "Ahfir", fee: 45 },
+  { city: "Ain Aicha", fee: 45 },
+  { city: "Ain Aouda", fee: 45 },
+  { city: "Ain Attig", fee: 40 },
+  { city: "Ain Chegag", fee: 45 },
+  { city: "Ain Chekafi", fee: 45 },
+  { city: "Ain Drij", fee: 45 },
+  { city: "Ain Harrouda", fee: 40 },
+  { city: "Ain Mediouna", fee: 45 },
+  { city: "Ain Sfa", fee: 45 },
+  { city: "Ain Taoujdate", fee: 45 },
+  { city: "Ait Amira", fee: 33 },
+  { city: "Ait Baha", fee: 40 },
+  { city: "Ait Iaaza", fee: 40 },
+  { city: "Ait Ishak", fee: 45 },
+  { city: "Ait Kamra", fee: 45 },
+  { city: "Ait Meloul", fee: 23 },
+  { city: "Ait Ourir", fee: 40 },
+  { city: "Ajdir Rwgion Hociema", fee: 45 },
+  { city: "Akhfiennir", fee: 45 },
+  { city: "Akka", fee: 45 },
+  { city: "Aklim", fee: 45 },
+  { city: "Aknoul", fee: 45 },
+  { city: "Al Aaroui", fee: 45 },
+  { city: "Al Hoceima", fee: 43 },
+  { city: "Al Khalfiya", fee: 45 },
+  { city: "Alnifi", fee: 45 },
+  { city: "Amrras", fee: 45 },
+  { city: "Amzmiz Marrakech", fee: 40 },
+  { city: "Anza", fee: 33 },
+  { city: "Aoufous", fee: 45 },
+  { city: "Aoulouz", fee: 43 },
+  { city: "Aourir", fee: 35 },
+  { city: "Apt Attab", fee: 45 },
+  { city: "Arekmane", fee: 45 },
+  { city: "Arfioud", fee: 45 },
+  { city: "Asni", fee: 45 },
+  { city: "Assa", fee: 45 },
+  { city: "Assaki Taliouine", fee: 45 },
+  { city: "Assilah", fee: 43 },
+  { city: "Azemmour", fee: 40 },
+  { city: "Azilal", fee: 45 },
+  { city: "Azrou", fee: 45 },
+  { city: "Azrou Agadir", fee: 33 },
+  { city: "Bab Berred", fee: 45 },
+  { city: "Bab Marzoka", fee: 45 },
+  { city: "Bab Taza", fee: 45 },
+  { city: "Bargame", fee: 45 },
+  { city: "Bejaad", fee: 43 },
+  { city: "Belaakid Marrakech", fee: 45 },
+  { city: "Belfiaa", fee: 33 },
+  { city: "Ben Ahmed Chefchaouen", fee: 45 },
+  { city: "Ben Ahmed Settat", fee: 40 },
+  { city: "Ben Guerir", fee: 40 },
+  { city: "Ben Mathar", fee: 45 },
+  { city: "Ben Methar", fee: 45 },
+  { city: "Ben Taieb", fee: 45 },
+  { city: "Beni Ansar", fee: 45 },
+  { city: "Beni Ayat", fee: 45 },
+  { city: "Beni Drar", fee: 45 },
+  { city: "Beni Hadifia", fee: 45 },
+  { city: "Beni Helal", fee: 45 },
+  { city: "Beni Mellal", fee: 40 },
+  { city: "Beni Tadjit", fee: 45 },
+  { city: "Benslimane", fee: 40 },
+  { city: "Beradia", fee: 45 },
+  { city: "Berkane", fee: 43 },
+  { city: "Berrchid", fee: 40 },
+  { city: "Biogra", fee: 33 },
+  { city: "Bir Jdid", fee: 45 },
+  { city: "Blaya", fee: 45 },
+  { city: "Bni Bofirah", fee: 45 },
+  { city: "Bni Bouayach", fee: 45 },
+  { city: "Bni Chiker", fee: 45 },
+  { city: "Bni Mathar", fee: 45 },
+  { city: "Bouanane", fee: 45 },
+  { city: "Bouarfia", fee: 45 },
+  { city: "Bouarg", fee: 45 },
+  { city: "Bouderbala", fee: 45 },
+  { city: "Boudinar", fee: 45 },
+  { city: "Boudnib", fee: 45 },
+  { city: "Boufiakrane", fee: 45 },
+  { city: "Bouizakarne", fee: 43 },
+  { city: "Boujdour", fee: 43 },
+  { city: "Boujniba", fee: 45 },
+  { city: "Boukidaren", fee: 45 },
+  { city: "Boulanouare", fee: 45 },
+  { city: "Boulman", fee: 45 },
+  { city: "Boumalne Dades", fee: 45 },
+  { city: "Boumia", fee: 45 },
+  { city: "Bouskoura", fee: 40 },
+  { city: "Bouyafar", fee: 45 },
+  { city: "Bouznika", fee: 40 },
+  { city: "Bzou", fee: 45 },
+  { city: "Cabo Negro", fee: 45 },
+  { city: "Cafemort", fee: 45 },
+  { city: "Casablanca", fee: 33 },
+  { city: "Chefichaouen", fee: 43 },
+  { city: "Chéiter Marrakech", fee: 40 },
+  { city: "Chelalat Mohamadia", fee: 45 },
+  { city: "Chemaia", fee: 40 },
+  { city: "Chichaoua", fee: 40 },
+  { city: "Dakhla", fee: 43 },
+  { city: "Dar Bouaza", fee: 40 },
+  { city: "Dar El Kadari", fee: 45 },
+  { city: "Dar El Kebdani", fee: 45 },
+  { city: "Dcheira", fee: 19 },
+  { city: "Déiran", fee: 45 },
+  { city: "Delalha", fee: 45 },
+  { city: "Demnate", fee: 40 },
+  { city: "Derdara", fee: 45 },
+  { city: "Deroua", fee: 40 },
+  { city: "Drarga", fee: 25 },
+  { city: "Driouch", fee: 45 },
+  { city: "El Afaq", fee: 40 },
+  { city: "El Gara", fee: 40 },
+  { city: "El Haj Kaddour", fee: 45 },
+  { city: "El Hajeb", fee: 45 },
+  { city: "El Jabeha", fee: 45 },
+  { city: "El Jadida", fee: 35 },
+  { city: "El Kelaa Des Sraghna", fee: 40 },
+  { city: "El Ksiba", fee: 45 },
+  { city: "El Marsa", fee: 45 },
+  { city: "El Ouatya", fee: 43 },
+  { city: "Elgfifiat", fee: 45 },
+  { city: "Errachidia", fee: 43 },
+  { city: "Errahma", fee: 35 },
+  { city: "Errich", fee: 45 },
+  { city: "Essaouira", fee: 35 },
+  { city: "Essmara", fee: 43 },
+  { city: "Farkhana", fee: 45 },
+  { city: "Fes", fee: 40 },
+  { city: "Fiam Audi  Beni Melal", fee: 45 },
+  { city: "Fiam Laansar Beni Mellal", fee: 45 },
+  { city: "Fiaryata Beni Melal", fee: 45 },
+  { city: "Figuig", fee: 45 },
+  { city: "Fioko", fee: 45 },
+  { city: "Fnide'", fee: 45 },
+  { city: "Fom Jemaa", fee: 45 },
+  { city: "Fom Lahcen", fee: 45 },
+  { city: "Fom Zkid", fee: 45 },
+  { city: "F'uih Ben Salah", fee: 45 },
+  { city: "Geznaya", fee: 45 },
+  { city: "Ghazoua", fee: 40 },
+  { city: "Ghefisay", fee: 45 },
+  { city: "Ghmate", fee: 45 },
+  { city: "Guelmim", fee: 43 },
+  { city: "Guercifi", fee: 45 },
+  { city: "Guisser", fee: 45 },
+  { city: "Gulmima  Errachidia", fee: 45 },
+  { city: "Had Bouhssoussen", fee: 45 },
+  { city: "Had Hrara", fee: 45 },
+  { city: "Had Kourt", fee: 45 },
+  { city: "Had Soualem", fee: 45 },
+  { city: "Haouzia", fee: 45 },
+  { city: "Harhoura", fee: 40 },
+  { city: "Ifiran", fee: 45 },
+  { city: "Ighram Laalam", fee: 45 },
+  { city: "Ighram-taroudannt", fee: 45 },
+  { city: "Ighrem Nâougdal", fee: 45 },
+  { city: "Ihnchan", fee: 45 },
+  { city: "Ikhorban", fee: 45 },
+  { city: "Imghran", fee: 45 },
+  { city: "Imi Éadar", fee: 35 },
+  { city: "Imintanoute", fee: 40 },
+  { city: "Imouzar Marmocha", fee: 45 },
+  { city: "Imouzzer Kandar", fee: 45 },
+  { city: "Imzouren", fee: 45 },
+  { city: "Inchaden", fee: 45 },
+  { city: "Inzegane", fee: 19 },
+  { city: "Issaguen", fee: 45 },
+  { city: "Izemmouren", fee: 45 },
+  { city: "Jaadar", fee: 45 },
+  { city: "Jamaat Shayam", fee: 45 },
+  { city: "Jerada", fee: 45 },
+  { city: "Jorfi El Melha", fee: 45 },
+  { city: "Jorfi Sefiar", fee: 45 },
+  { city: "Kahfi Nsour", fee: 45 },
+  { city: "Kalaat Bou'orra", fee: 45 },
+  { city: "Kalaat Mgouna", fee: 45 },
+  { city: "Karia Be Mohammed", fee: 45 },
+  { city: "Kasbah Tadla", fee: 45 },
+  { city: "Kassita", fee: 45 },
+  { city: "Kenitra", fee: 35 },
+  { city: "Khemisset", fee: 40 },
+  { city: "Khenifira", fee: 45 },
+  { city: "Khmis Sahel", fee: 45 },
+  { city: "Khmiss Zemamera", fee: 45 },
+  { city: "Khnichat", fee: 45 },
+  { city: "Khouribga", fee: 45 },
+  { city: "Krimda", fee: 45 },
+  { city: "Krona", fee: 45 },
+  { city: "Ksar El Kebir", fee: 45 },
+  { city: "Ksar Sghir", fee: 45 },
+  { city: "L Mhamid Marrakech", fee: 40 },
+  { city: "Laaénat", fee: 45 },
+  { city: "Laaïamra", fee: 45 },
+  { city: "Laarjat", fee: 45 },
+  { city: "Laattaouia", fee: 40 },
+  { city: "Laayoun Cher'ia", fee: 45 },
+  { city: "Laayoune", fee: 43 },
+  { city: "Lakbab", fee: 45 },
+  { city: "Lala Mimouna", fee: 45 },
+  { city: "Lalla Takerkost", fee: 45 },
+  { city: "Larache", fee: 40 },
+  { city: "Lbrouj", fee: 40 },
+  { city: "Lkhsas", fee: 45 },
+  { city: "L'liaa", fee: 33 },
+  { city: "Lmahya", fee: 45 },
+  { city: "Loudaya", fee: 35 },
+  { city: "M Di'", fee: 45 },
+  { city: "Madagh", fee: 45 },
+  { city: "Maflziz", fee: 45 },
+  { city: "Mansouria", fee: 45 },
+  { city: "Mariouari", fee: 45 },
+  { city: "Marrakech", fee: 33 },
+  { city: "Martil", fee: 45 },
+  { city: "Marzouga", fee: 45 },
+  { city: "Massa", fee: 40 },
+  { city: "Mechra Bel Ksiri", fee: 40 },
+  { city: "Mediouna", fee: 40 },
+  { city: "Mehdya", fee: 40 },
+  { city: "Meknes", fee: 40 },
+  { city: "Mer Lefit", fee: 45 },
+  { city: "Mhaya", fee: 45 },
+  { city: "Midar", fee: 45 },
+  { city: "Midelt", fee: 45 },
+  { city: "Missour", fee: 45 },
+  { city: "Mjat", fee: 45 },
+  { city: "Mohammedia", fee: 40 },
+  { city: "Moulay Aakoub", fee: 45 },
+  { city: "Moulay Abdellah", fee: 45 },
+  { city: "Moulay Bouazza", fee: 45 },
+  { city: "Moulay Bouslham", fee: 40 },
+  { city: "Moulay Driss Zarhoun", fee: 45 },
+  { city: "Mrirt", fee: 45 },
+  { city: "Mzoda", fee: 40 },
+  { city: "Mzodya", fee: 45 },
+  { city: "Nador", fee: 45 },
+  { city: "Nkob", fee: 45 },
+  { city: "Nouaceur", fee: 40 },
+  { city: "Nzalat Laadam", fee: 45 },
+  { city: "Ouad Laabid", fee: 45 },
+  { city: "Ouad Laou", fee: 45 },
+  { city: "Oualidia", fee: 40 },
+  { city: "Ouaouizeght", fee: 45 },
+  { city: "Ouaoumana", fee: 45 },
+  { city: "Ouargui", fee: 45 },
+  { city: "Ouarzazat", fee: 40 },
+  { city: "Ouazzane", fee: 45 },
+  { city: "Oued Amlil", fee: 45 },
+  { city: "Oued Zem", fee: 45 },
+  { city: "Oujda", fee: 43 },
+  { city: "Oulad Aabo", fee: 45 },
+  { city: "Oulad Ayad", fee: 45 },
+  { city: "Oulad Beni Moussa", fee: 45 },
+  { city: "Oulad Berhil", fee: 45 },
+  { city: "Oulad Ettayeb", fee: 45 },
+  { city: "Oulad Fraj", fee: 45 },
+  { city: "Oulad Ghanem", fee: 45 },
+  { city: "Oulad Jerrar", fee: 45 },
+  { city: "Oulad Mbarek Bni Mellal", fee: 45 },
+  { city: "Oulad Moussa", fee: 45 },
+  { city: "Oulad Mtaa", fee: 45 },
+  { city: "Oulad Said Beni Melal", fee: 45 },
+  { city: "Oulad Said Settat", fee: 45 },
+  { city: "Oulad Salah", fee: 45 },
+  { city: "Oulad Settout", fee: 45 },
+  { city: "Oulad Sidi Chenane", fee: 45 },
+  { city: "Oulad Teima", fee: 35 },
+  { city: "Oulad Yahia Lagraire", fee: 45 },
+  { city: "Oulad Youssef", fee: 45 },
+  { city: "Oulad Zidouh", fee: 45 },
+  { city: "Ouled Ali Region Beni Mellal", fee: 45 },
+  { city: "Ouled Yaiche", fee: 45 },
+  { city: "Oulmes", fee: 45 },
+  { city: "Ounagha", fee: 40 },
+  { city: "Ourika", fee: 40 },
+  { city: "Outat El Haj", fee: 45 },
+  { city: "Ouzoud", fee: 45 },
+  { city: "Rabat", fee: 33 },
+  { city: "Ras El Ain Settat", fee: 45 },
+  { city: "Ras El Ma Fies", fee: 45 },
+  { city: "Ras Lma Oujda", fee: 45 },
+  { city: "Rehamna", fee: 40 },
+  { city: "Rissani", fee: 45 },
+  { city: "Romani", fee: 45 },
+  { city: "Sabaa Aayoun", fee: 45 },
+  { city: "Safi", fee: 35 },
+  { city: "Sahrij", fee: 45 },
+  { city: "Saidia", fee: 45 },
+  { city: "Sale", fee: 33 },
+  { city: "Sale El Jadida", fee: 35 },
+  { city: "Sebt El Guerdane", fee: 35 },
+  { city: "Sebt Gzoula", fee: 45 },
+  { city: "Sebt Jahjouh", fee: 45 },
+  { city: "Sebt Oulad Nemma", fee: 45 },
+  { city: "Sefirou", fee: 45 },
+  { city: "Selouane", fee: 45 },
+  { city: "Settat", fee: 40 },
+  { city: "Sid Lmokhtar", fee: 45 },
+  { city: "Sidi Aadi", fee: 45 },
+  { city: "Sidi Abdelah Lghyat", fee: 45 },
+  { city: "Sidi Abed", fee: 45 },
+  { city: "Sidi Allal El Bahraoui", fee: 45 },
+  { city: "Sidi Allal Tazi", fee: 45 },
+  { city: "Sidi Bennour", fee: 45 },
+  { city: "Sidi Bernoussi", fee: 40 },
+  { city: "Sidi Bibi", fee: 35 },
+  { city: "Sidi Bou Othmane", fee: 40 },
+  { city: "Sidi Bouknadel", fee: 40 },
+  { city: "Sidi Bousberr", fee: 45 },
+  { city: "Sidi Bouzid", fee: 40 },
+  { city: "Sidi Bouzkri", fee: 45 },
+  { city: "Sidi Hajaj Setatt", fee: 45 },
+  { city: "Sidi Hajaj Tit Melil", fee: 45 },
+  { city: "Sidi Harazem", fee: 45 },
+  { city: "Sidi Ifini", fee: 45 },
+  { city: "Sidi Jaber", fee: 45 },
+  { city: "Sidi Kacem", fee: 45 },
+  { city: "Sidi Kaouki", fee: 45 },
+  { city: "Sidi Lmkhtar", fee: 45 },
+  { city: "Sidi Messaoud", fee: 40 },
+  { city: "Sidi Rahal Jadida", fee: 40 },
+  { city: "Sidi Sliman", fee: 45 },
+  { city: "Sidi Smail", fee: 45 },
+  { city: "Sidi Taibi", fee: 40 },
+  { city: "Sidi Yahya El Gharb", fee: 45 },
+  { city: "Sidi Yahya Zaair", fee: 40 },
+  { city: "Sidi Zéin", fee: 40 },
+  { city: "Skhirat", fee: 40 },
+  { city: "Skhor Rahmana", fee: 45 },
+  { city: "Skoura", fee: 45 },
+  { city: "Smimou", fee: 40 },
+  { city: "Souiria", fee: 45 },
+  { city: "Souk Elarbaa Du Gharb", fee: 45 },
+  { city: "Tabounte", fee: 45 },
+  { city: "Taddart Anza", fee: 33 },
+  { city: "Taddart Guercifi", fee: 45 },
+  { city: "Taddart-l'liaa", fee: 40 },
+  { city: "Tafiersit", fee: 45 },
+  { city: "Tafiraut", fee: 45 },
+  { city: "Tafoughalt", fee: 45 },
+  { city: "Tagadirt", fee: 25 },
+  { city: "Taghazoute", fee: 35 },
+  { city: "Taghzirt", fee: 45 },
+  { city: "Tagonit Zagora", fee: 45 },
+  { city: "Tagzirt Beni Mellal", fee: 45 },
+  { city: "Tahannaout", fee: 40 },
+  { city: "Tahla", fee: 45 },
+  { city: "Tajda", fee: 45 },
+  { city: "Tala Youssefi", fee: 45 },
+  { city: "Taliouine", fee: 45 },
+  { city: "Talsint", fee: 45 },
+  { city: "Tamaait", fee: 33 },
+  { city: "Tamansourt", fee: 35 },
+  { city: "Tamaraght", fee: 45 },
+  { city: "Tamaris", fee: 40 },
+  { city: "Tamdrara", fee: 45 },
+  { city: "Tamesna", fee: 45 },
+  { city: "Tamgrout", fee: 45 },
+  { city: "Tamlalt", fee: 43 },
+  { city: "Tamri", fee: 45 },
+  { city: "Tamsamane", fee: 45 },
+  { city: "Tamsloht Marrakech", fee: 40 },
+  { city: "Tan Tan", fee: 43 },
+  { city: "Tanant", fee: 45 },
+  { city: "Tanger", fee: 40 },
+  { city: "Taounate", fee: 45 },
+  { city: "Taourirt", fee: 45 },
+  { city: "Targuist", fee: 45 },
+  { city: "Taroudannt", fee: 35 },
+  { city: "Tasltant Marrakech", fee: 40 },
+  { city: "Tata", fee: 45 },
+  { city: "Taza", fee: 45 },
+  { city: "Tazenakht", fee: 45 },
+  { city: "Tazzarine", fee: 45 },
+  { city: "Temanar", fee: 45 },
+  { city: "Temara", fee: 35 },
+  { city: "Tendrara", fee: 45 },
+  { city: "Terfiaya", fee: 45 },
+  { city: "Tetouan", fee: 45 },
+  { city: "Tiet", fee: 40 },
+  { city: "Tifioultoute", fee: 45 },
+  { city: "Tighjijt", fee: 45 },
+  { city: "Tighsalin", fee: 45 },
+  { city: "Tikiouine", fee: 20 },
+  { city: "Timdline", fee: 45 },
+  { city: "Timhdit", fee: 45 },
+  { city: "Timoulay", fee: 45 },
+  { city: "Timsia", fee: 33 },
+  { city: "Tin Chtouka", fee: 45 },
+  { city: "Tin Mansseur", fee: 40 },
+  { city: "Tinghir", fee: 45 },
+  { city: "Tinjdad", fee: 45 },
+  { city: "Tinzoline", fee: 45 },
+  { city: "Tit Melil", fee: 40 },
+  { city: "Tizi Ouasli", fee: 45 },
+  { city: "Tizi Oussli", fee: 45 },
+  { city: "Tiznit", fee: 35 },
+  { city: "Tiztoutine", fee: 45 },
+  { city: "Tleta Sidi Bouguedra", fee: 45 },
+  { city: "Tnine Chtouka", fee: 45 },
+  { city: "Tnine Lgharbia", fee: 45 },
+  { city: "Youssoufia", fee: 40 },
+  { city: "Zaéit Chikh", fee: 45 },
+  { city: "Zaéit Sidi Ismail", fee: 45 },
+  { city: "Zag", fee: 45 },
+  { city: "Zagora", fee: 45 },
+  { city: "Zaio", fee: 45 },
+  { city: "Zaouiet Bouzarktoune", fee: 40 },
+  { city: "Zayda", fee: 45 },
+  { city: "Zeghanghane", fee: 45 },
+  { city: "Zoumi", fee: 45 },
+  { city: "Zrizer", fee: 45 },
+]};
+const CITIES_DEFAULT = settings.cities.slice();
+settings = load(SETTINGS_KEY, settings);
+if (!settings.cities || settings.cities.length < 100) settings.cities = CITIES_DEFAULT.slice();
+let editProductId = null;
+let pendingImg = null;
+let stopOrders = null;
+
+function load(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (raw === null) return fallback;
+    const v = JSON.parse(raw);
+    return v !== null && v !== undefined ? v : fallback;
+  } catch (e) { return fallback; }
+}
+function save(key, val) {
+  localStorage.setItem(key, JSON.stringify(val));
+}
+
+function slugify(name) {
+  const s = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return s || "p" + Date.now();
+}
+function svgImage(title, from, to, dark) {
+  const tc = dark ? "#111827" : "#ffffff";
+  const sc = dark ? "rgba(17,24,39,0.7)" : "rgba(255,255,255,0.85)";
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">' +
+    '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+    '<stop offset="0" stop-color="' + from + '"/><stop offset="1" stop-color="' + to + '"/>' +
+    '</linearGradient></defs>' +
+    '<rect width="800" height="800" fill="url(#g)"/>' +
+    '<circle cx="650" cy="140" r="200" fill="rgba(255,255,255,0.08)"/>' +
+    '<circle cx="120" cy="680" r="240" fill="rgba(0,0,0,0.10)"/>' +
+    '<text x="400" y="380" font-family="Cairo,Arial,sans-serif" font-size="48" font-weight="700" fill="' + tc + '" text-anchor="middle">' + title + '</text>' +
+    '<text x="400" y="445" font-family="Cairo,Arial,sans-serif" font-size="26" font-weight="400" fill="' + sc + '" text-anchor="middle">Essagre & Amzil</text>' +
+    '</svg>';
+  return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+}
+function makeImg(name, vip) {
+  return svgImage(name, vip ? "#d4af37" : "#d1d5db", vip ? "#111827" : "#93c5fd", !vip);
+}
+function compressImg(file, cb, max, q) {
+  max = max || 640;
+  q = q || 0.82;
+  const r = new FileReader();
+  r.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      let w = img.width, h = img.height;
+      if (w > max) { h *= max / w; w = max; }
+      const c = document.createElement("canvas");
+      c.width = w; c.height = h;
+      c.getContext("2d").drawImage(img, 0, 0, w, h);
+      cb(c.toDataURL("image/jpeg", q));
+    };
+    img.src = r.result;
+  };
+  r.readAsDataURL(file);
+}
+
+productsCol.onSnapshot((snap) => {
+  products = snap.docs.map((d) => ({ id: d.id, ...clean(d.data()) }));
+  document.getElementById("prodCount").textContent = products.length;
+  renderProducts();
+}, () => {
+  products = [];
+  document.getElementById("prodCount").textContent = 0;
+  renderProducts();
+});
+
+function startOrders() {
+if (stopOrders) return;
+stopOrders = ordersCol.onSnapshot((snap) => {
+  orders = snap.docs.map((d) => ({ id: d.id, ...clean(d.data()) }));
+  orders.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  document.getElementById("orderCount").textContent = orders.length;
+  renderOrders();
+}, () => {
+  orders = [];
+  document.getElementById("orderCount").textContent = 0;
+  renderOrders();
+});
+
+}
+
+settingsDoc.onSnapshot((s) => {
+  if (s.exists) {
+    const d = clean(s.data());
+    settings = {
+      wa: d.wa || settings.wa,
+      freeOver: d.freeOver != null ? d.freeOver : settings.freeOver,
+      defaultFee: d.defaultFee != null ? d.defaultFee : settings.defaultFee,
+      cities: Array.isArray(d.cities) && d.cities.length >= 100 ? d.cities : settings.cities
+    };
+    if (document.getElementById("tab-settings") && !document.getElementById("tab-settings").classList.contains("hidden")) {
+      renderSettings();
+    }
+  }
+}, () => {});
+
+function doLogin() {
+  const typed = document.getElementById("loginUser").value.trim();
+  const u = typed === "ahmed&amzil060" ? ADMIN_EMAIL : typed;
+  const p = document.getElementById("loginPass").value;
+  const err = document.getElementById("loginErr");
+  err.textContent = "";
+  firebase.auth().signInWithEmailAndPassword(u, p).catch((e) => {
+    err.textContent = "تعذر الدخول، تأكد من اسم المستخدم وكلمة السر. (" + e.code + ")";
+  });
+}
+function enterAdmin() {
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("adminView").classList.remove("hidden");
+  document.getElementById("adminName").textContent = "مرحباً، " + ADMIN_EMAIL;
+  document.getElementById("loginPass").value = "";
+  openTab("products");
+  renderProducts();
+  startOrders();
+}
+function doLogout() {
+  firebase.auth().signOut();
+}
+firebase.auth().onAuthStateChanged((user) => {
+  if (user && user.email === ADMIN_EMAIL) return enterAdmin();
+  if (stopOrders) { stopOrders(); stopOrders = null; }
+  orders = [];
+  document.getElementById("ordersList").innerHTML = "";
+  document.getElementById("orderDetail").innerHTML = "";
+  document.getElementById("orderModal").classList.remove("open");
+  document.getElementById("loginView").classList.remove("hidden");
+  document.getElementById("adminView").classList.add("hidden");
+  if (user) firebase.auth().signOut();
+});
+document.getElementById("loginPass").addEventListener("keydown", (e) => { if (e.key === "Enter") doLogin(); });
+
+function openTab(name) {
+  document.querySelectorAll(".tab").forEach((t) => t.classList.toggle("active", t.dataset.tab === name));
+  document.getElementById("tab-products").classList.toggle("hidden", name !== "products");
+  document.getElementById("tab-orders").classList.toggle("hidden", name !== "orders");
+  document.getElementById("tab-settings").classList.toggle("hidden", name !== "settings");
+  if (name === "settings") renderSettings();
+}
+
+function catName(slug) {
+  const c = ADM_CATS.find((x) => x.slug === slug);
+  return c ? c.name : slug;
+}
+
+function renderProducts() {
+  const el = document.getElementById("productsList");
+  if (!products.length) {
+    el.innerHTML = '<div class="empty">مازال ما كاين لا منتج — زيد منتج جديد.</div>';
+    return;
+  }
+  const rows = products.map((p) => {
+    const old = Number(p.old) || 0;
+    const pr = Number(p.price) || 0;
+    const pct = old > pr ? Math.round((1 - pr / old) * 100) : 0;
+    return (
+    '<tr>' +
+      '<td><img class="tbl-img" src="' + p.img + '" alt=""></td>' +
+      '<td><b>' + p.name + '</b><br><span class="cat-cell">' + catName(p.cat) + '</span></td>' +
+      '<td class="num">' + pr.toLocaleString("en-US") + ' DH' +
+        (pct ? '<br><span style="text-decoration:line-through;color:var(--ink-soft);font-size:12px">' + old.toLocaleString("en-US") + ' DH</span> <span class="tag off" style="color:var(--success)">- ' + pct + '%</span>' : "") +
+      '</td>' +
+      '<td class="num">' + (p.stock == null ? 0 : p.stock) + '</td>' +
+      '<td>' + (p.vip ? '<span class="tag vip">VIP</span>' : "") + (p.featured ? ' <span class="tag on">مميز</span>' : "") + '</td>' +
+      '<td><div class="row-actions">' +
+        '<button class="btn btn-outline btn-sm" onclick="openProductForm(' + qv(p.id) + ')">تعديل</button>' +
+        '<button class="btn btn-danger btn-sm" onclick="deleteProduct(' + qv(p.id) + ')">حذف</button>' +
+      '</div></td>' +
+    '</tr>'
+    );
+  }).join("");
+  el.innerHTML = '<table><thead><tr><th></th><th>المنتج</th><th>الثمن</th><th>المخزون</th><th>حالة</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+
+function triggerImg() {
+  document.getElementById("pfImgFile").click();
+}
+document.getElementById("pfImgFile").addEventListener("change", (e) => {
+  const f = e.target.files[0];
+  if (!f) return;
+  compressImg(f, (data) => {
+    pendingImg = data;
+    document.getElementById("pfPreview").src = data;
+  });
+});
+function clearImg() {
+  pendingImg = null;
+  const p = editProductId ? products.find((x) => x.id === editProductId) : null;
+  const vip = document.getElementById("pfVip").checked;
+  const name = document.getElementById("pfName").value.trim();
+  document.getElementById("pfPreview").src = (p && p.img) ? p.img : makeImg(name || "منتج جديد", vip);
+}
+
+function openProductForm(id) {
+  editProductId = id || null;
+  pendingImg = null;
+  const p = id ? products.find((x) => x.id === id) : null;
+  document.getElementById("prodModalTitle").textContent = p ? "تعديل: " + p.name : "إضافة منتج";
+  const catSel = document.getElementById("pfCat");
+  catSel.innerHTML = ADM_CATS.map((c) => '<option value="' + c.slug + '">' + c.name + '</option>').join("");
+  document.getElementById("pfName").value = p ? p.name : "";
+  document.getElementById("pfBrand").value = p ? (p.brand || "") : "";
+  catSel.value = p ? (p.cat || ADM_CATS[0].slug) : ADM_CATS[0].slug;
+  document.getElementById("pfPrice").value = p ? p.price : "";
+  document.getElementById("pfOld").value = p && p.old ? p.old : "";
+  document.getElementById("pfStock").value = p ? (p.stock || 0) : 10;
+  document.getElementById("pfRating").value = p ? (p.rating || 0) : 4.5;
+  document.getElementById("pfReviews").value = p ? (p.reviews || 0) : 0;
+  document.getElementById("pfFeatured").checked = p ? !!p.featured : false;
+  document.getElementById("pfTrending").checked = p ? !!p.trending : false;
+  document.getElementById("pfNew").checked = p ? !!p.isNew : false;
+  document.getElementById("pfVip").checked = p ? !!p.vip : false;
+  document.getElementById("pfVariants").value = p ? (p.variants || []).map((v) => v.name + ": " + (v.values || []).join("، ")).join("\n") : "";
+  document.getElementById("pfSpecs").value = p ? (p.specs || []).map((x) => Array.isArray(x) ? x[0] + ": " + x[1] : (x.k || "") + ": " + (x.v || "")).join("\n") : "";
+  document.getElementById("pfPreview").src = p ? p.img : makeImg("منتج جديد", false);
+  document.getElementById("pfSaveBtn").textContent = p ? "حفظ التعديلات" : "حفظ المنتج";
+  document.getElementById("productModal").classList.add("open");
+}
+function parseLines(id) {
+  return document.getElementById(id).value.split("\n").map((l) => {
+    const i = l.indexOf(":");
+    return i < 0 ? null : [l.slice(0, i).trim(), l.slice(i + 1).trim()];
+  }).filter((x) => x && x[0] && x[1]);
+}
+async function saveProductForm() {
+  const name = document.getElementById("pfName").value.trim();
+  if (!name) { alert("اسم المنتج ضروري"); return; }
+  const vip = document.getElementById("pfVip").checked;
+  const btn = document.getElementById("pfSaveBtn");
+  btn.disabled = true;
+  const data = {
+    name,
+    brand: document.getElementById("pfBrand").value.trim() || "—",
+    cat: document.getElementById("pfCat").value,
+    price: +document.getElementById("pfPrice").value || 0,
+    old: +document.getElementById("pfOld").value || 0,
+    stock: +document.getElementById("pfStock").value || 0,
+    rating: +document.getElementById("pfRating").value || 0,
+    reviews: +document.getElementById("pfReviews").value || 0,
+    featured: document.getElementById("pfFeatured").checked ? 1 : 0,
+    trending: document.getElementById("pfTrending").checked ? 1 : 0,
+    isNew: document.getElementById("pfNew").checked ? 1 : 0,
+    vip: vip ? 1 : 0,
+    slug: slugify(name) + "-" + Date.now(),
+    variants: parseLines("pfVariants").map(([name, v]) => ({ name, values: v.split(/[,،]/).map((x) => x.trim()).filter(Boolean) })),
+    specs: parseLines("pfSpecs").map(([k, v]) => ({ k, v }))
+  };
+  try {
+    if (editProductId) {
+      delete data.slug;
+      if (pendingImg) data.img = pendingImg;
+      await productsCol.doc(editProductId).update(data);
+    } else {
+      data.img = pendingImg || makeImg(name, vip);
+      await productsCol.add(data);
+    }
+    closeModal();
+  } catch (e) {
+    alert("ما تزاد الحفظ فـ Firebase: " + e.message);
+  }
+  btn.disabled = false;
+}
+async function deleteProduct(id) {
+  if (!confirm("متأكد بغيتي تحذف هذا المنتج؟")) return;
+  try {
+    await productsCol.doc(id).delete();
+  } catch (e) {
+    alert("ما تحذفش من Firebase: " + e.message);
+  }
+}
+
+function qv(v) {
+  return typeof v === "string" ? "'" + v + "'" : v;
+}
+function orderDate(iso) {
+  try {
+    const d = new Date(iso);
+    return d.toLocaleDateString("ar-MA", { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" });
+  } catch (e) { return iso || ""; }
+}
+function renderOrders() {
+  const el = document.getElementById("ordersList");
+  if (!orders.length) {
+    el.innerHTML = '<div class="empty">مازال ما كاين لا طلب.</div>';
+    return;
+  }
+  const rows = orders.map((o) => {
+    const c = o.customer || {};
+    const items = (o.items || []).map((it) => it.name + (it.variant ? " (" + it.variant + ")" : "") + " ×" + it.qty).join("، ");
+    const ph = String(c.phone || "").replace(/[^0-9]/g, "");
+    const waNum = waNumber(ph);
+    return (
+      '<tr>' +
+        '<td><b>' + (c.name || "—") + '</b><br>' +
+          (waNum ? '<a style="color:var(--secondary);font-size:12px" href="https://wa.me/' + waNum + '" target="_blank" rel="noopener">📱 ' + (c.phone || "") + '</a>' : "—") +
+        '</td>' +
+        '<td>' + (c.city || "—") + '</td>' +
+        '<td><div style="max-width:220px;font-size:12px;color:var(--ink-soft)">' + items + '</div></td>' +
+        '<td class="num"><b>' + Number(o.total || 0).toLocaleString("en-US") + ' DH</b></td>' +
+        '<td><span class="tag ' + (o.done ? "on" : "off") + '">' + (o.done ? "تم التسليم" : "جديد") + '</span></td>' +
+        '<td>' + orderDate(o.date) + '</td>' +
+        '<td><div class="row-actions">' +
+          '<button class="btn btn-outline btn-sm" onclick="viewOrder(' + qv(o.id) + ')">عرض</button>' +
+          '<button class="btn btn-outline btn-sm" onclick="toggleOrder(' + qv(o.id) + ')">' + (o.done ? "↺" : "✓") + '</button>' +
+          '<button class="btn btn-danger btn-sm" onclick="deleteOrder(' + qv(o.id) + ')">حذف</button>' +
+        '</div></td>' +
+      '</tr>'
+    );
+  }).join("");
+  el.innerHTML = '<table><thead><tr><th>العميل</th><th>المدينة</th><th>المنتجات</th><th>المجموع</th><th>الحالة</th><th>التاريخ</th><th></th></tr></thead><tbody>' + rows + '</tbody></table>';
+}
+async function toggleOrder(id) {
+  const o = orders.find((x) => x.id === id);
+  if (!o) return;
+  try {
+    await ordersCol.doc(id).update({ done: !o.done });
+    if (document.getElementById("orderModal").classList.contains("open")) viewOrder(id);
+  } catch (e) { alert("ماجاش التحديث: " + e.message); }
+}
+async function deleteOrder(id) {
+  if (!confirm("متأكد بغيتي تحذف هذا الطلب؟")) return;
+  try {
+    await ordersCol.doc(id).delete();
+    closeOrderModal();
+  } catch (e) { alert("ما تحذفش: " + e.message); }
+}
+
+function waNumber(ph) {
+  const d = String(ph || "").replace(/[^0-9]/g, "");
+  if (!d) return "";
+  if (d.charAt(0) === "0") return "212" + d.slice(1);
+  return d;
+}
+function money(n) {
+  return (Number(n) || 0).toLocaleString("en-US") + " DH";
+}
+function viewOrder(id) {
+  const o = orders.find((x) => x.id === id);
+  if (!o) return;
+  const c = o.customer || {};
+  const ph = String(c.phone || "").replace(/[^0-9]/g, "");
+  const waNum = waNumber(ph);
+  const ship = Number(o.shipping || 0);
+  const items = (o.items || []).map((it, i) => {
+    const line = (Number(it.price) || 0) * (Number(it.qty) || 0);
+    return '<tr><td class="num">' + (i + 1) + '</td><td>' + it.name +
+      (it.variant ? '<div style="color:var(--ink-soft);font-size:12px">' + it.variant + '</div>' : "") +
+      '</td><td class="num">' + (it.qty || 0) + '</td><td class="num">' + money(it.price) + '</td><td class="num">' + money(line) + '</td></tr>';
+  }).join("");
+  const done = o.done ? "تم التسليم ✓" : "جديد ⏳";
+  document.getElementById("orderModalTitle").textContent = "تفاصيل الطلب — " + (c.name || "بدون اسم");
+  document.getElementById("orderDetail").innerHTML =
+    '<div class="od-info">' +
+      '<div class="cell full"><label>العميل</label><b>' + (c.name || "—") + '</b></div>' +
+      '<div class="cell full"><label>الهاتف</label><b>' +
+        (waNum ? '<a style="color:var(--secondary)" href="https://wa.me/' + waNum + '" target="_blank" rel="noopener">📱 ' + (c.phone || "") + '</a>' : "—") +
+      '</b></div>' +
+      '<div class="cell"><label>المدينة</label><b>' + (c.city || "—") + '</b></div>' +
+      '<div class="cell"><label>ثمن التوصيل</label><b>' + (ship === 0 ? "مجاني" : money(ship)) + '</b></div>' +
+      '<div class="cell full"><label>العنوان</label><b>' + (c.address || "—") + '</b></div>' +
+      (c.notes ? '<div class="cell full"><label>ملاحظات</label><b>' + c.notes + '</b></div>' : "") +
+    '</div>' +
+    '<h4 style="font-size:14px;font-weight:900">المنتجات</h4>' +
+    '<table class="od-items"><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>الثمن</th><th>المجموع</th></tr></thead><tbody>' + items + '</tbody></table>' +
+    '<div class="od-totals">' +
+      '<span>المجموع الفرعي: <b class="num">' + money(o.subtotal) + '</b></span>' +
+      '<span>التوصيل: <b class="num">' + (ship === 0 ? "مجاني" : money(ship)) + '</b></span>' +
+      '<span class="grand">المجموع الكلي: <b class="num">' + money(o.total) + '</b></span>' +
+    '</div>' +
+    '<div class="od-info">' +
+      '<div class="cell"><label>الحالة</label><b>' + done + '</b></div>' +
+      '<div class="cell"><label>التاريخ</label><b>' + orderDate(o.date) + '</b></div>' +
+    '</div>' +
+    '<div class="form-actions">' +
+      '<button class="btn btn-outline" onclick="toggleOrder(' + qv(o.id) + ')">' + (o.done ? "↺ إعادة للجديد" : "✓ وضعها تم التسليم") + '</button>' +
+      (waNum ? '<a class="btn btn-brand" href="https://wa.me/' + waNum + '" target="_blank" rel="noopener">رد عبر واتساب</a>' : "") +
+      '<button class="btn btn-danger" onclick="deleteOrder(' + qv(o.id) + ')">حذف الطلب</button>' +
+    '</div>';
+  document.getElementById("orderModal").classList.add("open");
+}
+function closeOrderModal() {
+  document.getElementById("orderModal").classList.remove("open");
+}
+
+function renderSettings() {
+  document.getElementById("setWa").value = settings.wa || "";
+  document.getElementById("setFree").value = settings.freeOver || 0;
+  document.getElementById("setDefaultFee").value = settings.defaultFee || 0;
+  renderCities();
+}
+function renderCities() {
+  const el = document.getElementById("citiesList");
+  el.innerHTML = settings.cities.map((c, i) =>
+    '<div class="city-row">' +
+      '<input value="' + c.city + '" placeholder="المدينة" onchange="editCity(' + i + ',\'city\',this.value)">' +
+      '<input type="number" min="0" value="' + c.fee + '" placeholder="الثمن" onchange="editCity(' + i + ',\'fee\',this.value)">' +
+      '<button onclick="removeCity(' + i + ')">✕</button>' +
+    '</div>'
+  ).join("");
+}
+function addCityRow() {
+  settings.cities.push({ city: "", fee: 25 });
+  renderCities();
+}
+function editCity(i, field, val) {
+  settings.cities[i][field] = field === "fee" ? (+val || 0) : val;
+}
+function removeCity(i) {
+  settings.cities.splice(i, 1);
+  renderCities();
+}
+function saveSettings() {
+  settings.wa = document.getElementById("setWa").value.trim().replace(/[^0-9]/g, "") || "212619052111";
+  settings.freeOver = +document.getElementById("setFree").value || 0;
+  settings.defaultFee = +document.getElementById("setDefaultFee").value || 0;
+  settings.cities = settings.cities.filter((c) => c.city.trim() !== "");
+  save(SETTINGS_KEY, settings);
+  settingsDoc.set(settings).then(() => {
+    alert("تم حفظ الإعدادات ✓ (متزامنة مع Firebase)");
+  }).catch((e) => {
+    alert("تم الحفظ محلياً، لكن ما تزامنش مع Firebase: " + e.message);
+  });
+}
+
+function closeModal() {
+  document.getElementById("productModal").classList.remove("open");
+}
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); closeOrderModal(); } });
+
+window.doLogin = doLogin;
+window.doLogout = doLogout;
+window.openTab = openTab;
+window.openProductForm = openProductForm;
+window.saveProductForm = saveProductForm;
+window.deleteProduct = deleteProduct;
+window.toggleOrder = toggleOrder;
+window.deleteOrder = deleteOrder;
+window.viewOrder = viewOrder;
+window.closeOrderModal = closeOrderModal;
+window.closeModal = closeModal;
+window.addCityRow = addCityRow;
+window.editCity = editCity;
+window.removeCity = removeCity;
+window.saveSettings = saveSettings;
+window.triggerImg = triggerImg;
+window.clearImg = clearImg;
+
+</script>
+</body>
+</html>
